@@ -1,0 +1,28 @@
+package de.example.advancedmute.command;
+
+import de.example.advancedmute.*;
+import org.bukkit.OfflinePlayer;
+import org.bukkit.command.*;
+import org.bukkit.entity.Player;
+
+public final class UnmuteCommand implements CommandExecutor {
+    private final AdvancedMute plugin;
+    public UnmuteCommand(AdvancedMute plugin) { this.plugin = plugin; }
+
+    @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (!sender.hasPermission("advancedmute.unmute")) { plugin.getMessages().send(sender, "no-permission"); return true; }
+        if (args.length != 1) return false;
+        OfflinePlayer target = CommandUtil.findPlayer(args[0]);
+        if (target.getUniqueId() == null || (!target.isOnline() && !target.hasPlayedBefore())) {
+            plugin.getMessages().send(sender, "player-not-found"); return true;
+        }
+        if (!plugin.getMuteManager().unmute(target.getUniqueId(), false)) {
+            plugin.getMessages().send(sender, "not-muted"); return true;
+        }
+        String name = target.getName() == null ? args[0] : target.getName();
+        plugin.getMessages().send(sender, "unmute-success", "player", name);
+        Player online = target.getPlayer();
+        if (online != null) plugin.getMessages().send(online, "unmuted-player");
+        return true;
+    }
+}

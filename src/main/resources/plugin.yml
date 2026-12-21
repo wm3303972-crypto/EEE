@@ -1,0 +1,42 @@
+name: AdvancedMute
+version: 1.0.0
+main: de.example.advancedmute.AdvancedMute
+api-version: '1.21'
+softdepend: [voicechat]
+authors: [AdvancedMute]
+description: Persistent text and Simple Voice Chat mute management.
+commands:
+  mute:
+    description: Permanently mute a player.
+    usage: /mute <player> [reason]
+    permission: advancedmute.mute
+  unmute:
+    description: Remove any mute from a player.
+    usage: /unmute <player>
+    permission: advancedmute.unmute
+  tempmute:
+    description: Temporarily mute a player in text and voice chat.
+    usage: /tempmute <player> <duration> [reason]
+    permission: advancedmute.tempmute
+  tempunmute:
+    description: Remove only a temporary mute.
+    usage: /tempunmute <player>
+    permission: advancedmute.tempunmute
+permissions:
+  advancedmute.mute:
+    default: op
+  advancedmute.unmute:
+    default: op
+  advancedmute.tempmute:
+    default: op
+  advancedmute.tempunmute:
+    default: op
+  advancedmute.bypass:
+    default: op
+  advancedmute.admin:
+    default: op
+    children:
+      advancedmute.mute: true
+      advancedmute.unmute: true
+      advancedmute.tempmute: true
+      advancedmute.tempunmute: true
